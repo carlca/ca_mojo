@@ -5,7 +5,7 @@ from std.memory.alloc import unsafe_alloc
 from string_utils import su
 from float_utils import fu
 
-comptime DataType = Pointer[mut=True, Scalar[DType.float64], MutUntrackedOrigin]
+comptime DataType = Pointer[mut=True, Scalar[DType.float64], MutUnsafeUntrackedOrigin]
 
 struct Matrix(ImplicitlyCopyable):
    '''Simple 2d matrix that uses Float64.'''
