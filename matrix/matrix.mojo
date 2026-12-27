@@ -1,4 +1,4 @@
-from std.memory.unsafe_pointer import UnsafePointer
+
 from std.memory import unsafe_memcpy
 from std.memory.alloc import unsafe_alloc
 

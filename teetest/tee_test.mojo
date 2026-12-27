@@ -79,7 +79,9 @@ struct TeeTest(Copyable, Movable):
          file_name, line = self.unpack_loc(loc)
          with open(file_name, "r") as f:
             var s = f.read()
-            var code_lines = s.split("\n")
+            var code_lines = List[String]()
+            for code_line in s.split("\n"):
+               code_lines.append(String(code_line))
 
             # Find the last line that begins with "def test" before index: line
             var fn_name_line: String = ""
@@ -109,7 +111,9 @@ struct TeeTest(Copyable, Movable):
       var bracket_pos = loc.find("(")
       var bracket_pos_next = bracket_pos.value() + 1
       var content = loc[byte=bracket_pos_next:loc.byte_length()]
-      var parts = content.split(":")
+      var parts = List[String]()
+      for part in content.split(":"):
+         parts.append(String(part))
       var num_parts = len(parts)
       var file_name = String(":".join(parts[:num_parts-2]))
       var line = parts[num_parts-2].__int__()
